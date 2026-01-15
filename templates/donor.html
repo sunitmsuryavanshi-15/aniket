@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donate Blood</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/donor.css') }}">
+</head>
+
+<body class="donor-page">
+
+<div class="overlay">
+    <div class="donor-card">
+
+        <!-- 🔥 IMAGE WITH TEXT ON TOP -->
+        <div class="image-box">
+            <div class="image-text">
+                <h2>Blood Donor Registration</h2>
+                <!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for m in messages %}
+      <p style="color:red; text-align:center; font-weight:bold;">
+        {{ m }}
+      </p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+                <p>Save Life • Donate Blood</p>
+            </div>
+        </div>
+
+        <form method="post">
+
+            {% if session.get("donor_reg_no") %}
+<div style="margin-top:20px; text-align:center;">
+    <a href="{{ url_for('certificate', reg_no=session['donor_reg_no']) }}"
+       class="btn confirm">
+        📜 Download Your Blood Donation Certificate
+    </a>
+</div>
+{% endif %}
+
+            <!-- 🆔 REGISTER NUMBER -->
+            <input name="reg_no" placeholder="Donor Registration Number" required>
+
+            <input name="name" placeholder="Donor Name" required>
+
+            <select name="blood" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option>
+                <option>AB+</option><option>AB-</option>
+            </select>
+
+            <select name="city" required>
+                <option>Mumbai</option>
+                <option>Pune</option>
+                <option>Delhi</option>
+                <option>Bangalore</option>
+            </select>
+
+            <input name="location" placeholder="Hospital / Area" required>
+
+            <button type="submit">Donate Blood</button>
+        </form>
+
+        <hr>
+
+        <h3>Registered Donors</h3>
+
+        <!-- ✅ BACK TO HOME BUTTON -->
+        <div style="text-align:center; margin-top:15px;">
+            <a href="{{ url_for('index') }}" class="btn confirm">
+                ⬅ Back to Home
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* ===== LOGIN PAGE BACKGROUND ===== */
+body.login-page {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("/static/images/order.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== DARK OVERLAY ===== */
+.overlay {
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== LOGIN CARD ===== */
+.login-card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 30px;
+    width: 360px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* ===== INPUTS ===== */
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* ===== BUTTON ===== */
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #c31432, #240b36);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    transform: scale(1.03);
+    transition: 0.2s ease;
+}
+
+/* ===== ERROR MESSAGE ===== */
+.error {
+    color: red;
+    margin-top: 10px;
+}

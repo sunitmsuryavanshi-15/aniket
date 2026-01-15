@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate of Appreciation</title>
+
+<style>
+body{
+    background:#eaeaea;
+    font-family:"Times New Roman", serif;
+    padding:40px;
+}
+.certificate{
+    width:800px;
+    margin:auto;
+    background:white;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+.header{
+    background:#0a2a66;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+.gold-strip{
+    height:10px;
+    background:#d4af37;
+}
+.content{
+    padding:40px;
+    text-align:center;
+}
+.name{
+    font-size:36px;
+    font-style:italic;
+    color:#0a2a66;
+    margin:20px 0;
+}
+.footer{
+    display:flex;
+    justify-content:space-between;
+    padding:30px 60px;
+}
+.sign{
+    width:200px;
+    border-top:2px solid black;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="certificate">
+
+    <div class="header">
+        <h1>CERTIFICATE</h1>
+        <p>OF APPRECIATION</p>
+    </div>
+
+    <div class="gold-strip"></div>
+
+    <div class="content">
+        <p>This certificate is proudly presented to</p>
+        <div class="name">{{ name }}</div>
+        <p>for voluntarily donating blood and saving lives.</p>
+        <p><b>Date:</b> {{ today }}</p>
+        <br>
+        <button onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+
+    <!-- ONLY FOOTER UPDATED -->
+    <div class="footer">
+
+        <div class="sign">
+            Date
+        </div>
+
+        <div class="sign">
+            <img src="{{ url_for('static', filename='images/signature.png') }}"
+                 alt="Authorized Signature"
+                 style="height:60px; display:block; margin:0 auto 5px;">
+            <b>Dr. S. S. Patil</b><br>
+            Authorized Signature
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

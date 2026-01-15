@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dash-overlay">
+
+    <div class="dash-card">
+
+        <h1 class="dash-title">🩸 Blood Donation System</h1>
+        <p class="dash-sub">Welcome, {{ session['user'] }}</p>
+        
+
+        <div class="dash-buttons">
+            <a href="/donor" class="dash-btn">🧑‍🤝‍🧑 Donor</a>
+            <a href="/order" class="dash-btn">🩸 Order Blood</a>
+            <a href="/contact" class="dash-btn">📞 Contact</a>
+            <a href="/logout" class="dash-btn logout">🚪 Logout</a>
+        </div>
+
+        <!-- ✅ BACK TO HOME BUTTON -->
+        <div style="text-align:center; margin-top:20px;">
+            <a href="{{ url_for('index') }}" class="dash-btn">
+                ⬅ Back to Home
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

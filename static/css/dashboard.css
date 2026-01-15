@@ -1,0 +1,76 @@
+/* Background stays */
+.dashboard-page {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("../images/dashboard.jpg");
+    background-size: cover;
+    background-position: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Overlay */
+.dash-overlay {
+    min-height: 100vh;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main glass card */
+.dash-card {
+    background: rgba(255,255,255,0.92);
+    padding: 50px 40px;
+    border-radius: 22px;
+    width: 360px;
+    text-align: center;
+
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+}
+
+/* Title */
+.dash-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #b31217;
+}
+
+/* Subtitle */
+.dash-sub {
+    margin: 8px 0 30px;
+    color: #444;
+    font-size: 15px;
+}
+
+/* Buttons */
+.dash-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dash-btn {
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+
+    color: white;
+    background: linear-gradient(135deg, #c31432, #240b36);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dash-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 30px rgba(0,0,0,0.35);
+}
+
+/* Logout special */
+.logout {
+    background: linear-gradient(135deg, #434343, #000000);
+}

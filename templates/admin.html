@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body class="admin-page">
+<div class="admin-overlay">
+<div class="admin-container">
+
+<h2 class="admin-title">👨‍💼 Admin Dashboard</h2>
+<p class="admin-sub">🔐 Logged in as <b>ADMIN</b></p>
+
+<!-- ================= REGISTER NUMBERS ================= -->
+<div class="admin-card">
+<h3>🔢 Register Numbers</h3>
+
+<form method="post" action="{{ url_for('admin') }}">
+    <input name="reg_no" placeholder="REG1001" required>
+    <button class="btn confirm">➕ Add</button>
+</form>
+
+<ul>
+{% if register_numbers|length == 0 %}
+    <li>No register numbers added</li>
+{% endif %}
+{% for r in register_numbers %}
+<li class="order-item">
+    {{ r }}
+    <a href="{{ url_for('delete_reg', reg_no=r) }}" class="btn reject">❌ Remove</a>
+</li>
+{% endfor %}
+</ul>
+</div>
+
+<!-- ================= DONORS ================= -->
+<div class="admin-card">
+<h3>🧑‍🤝‍🧑 Registered Donors</h3>
+
+<ul>
+{% if donors|length == 0 %}
+    <li>No donors registered</li>
+{% endif %}
+{% for d in donors %}
+<li class="order-item">
+    <b>ID:</b> {{ d[0] }} |
+    <b>Reg:</b> {{ d[1] }} <br>
+    <b>Name:</b> {{ d[2] }} <br>
+    <b>Blood:</b> {{ d[3] }} |
+    <b>City:</b> {{ d[4] }} <br>
+    <b>Location:</b> 📍 {{ d[5] }} <br><br>
+
+    <a href="{{ url_for('certificate', reg_no=d[1]) }}"
+       target="_blank" class="btn confirm">
+        📜 Certificate
+    </a>
+</li>
+{% endfor %}
+</ul>
+</div>
+
+<!-- ================= BLOOD ORDERS ================= -->
+<div class="admin-card">
+<h3>🩸 Blood Orders</h3>
+
+<ul>
+{% if orders|length == 0 %}
+    <li>No blood orders yet</li>
+{% endif %}
+
+{% for o in orders %}
+<li class="order-item">
+    <b>Order ID:</b> {{ o[0] }} <br>
+    <b>Requested By:</b> {{ o[1] }} <br>
+    <b>Mobile:</b> {{ o[2] }} <br>
+    <b>Blood Group:</b> {{ o[3] }} |
+    <b>Units:</b> {{ o[4] }} <br>
+
+    <b>Hospital / Area:</b>
+    <a href="https://www.google.com/maps/search/?api=1&query={{ o[6] }}"
+       target="_blank">
+        📍 {{ o[6] }}
+    </a>
+    <br><br>
+
+    <b>Status:</b> {{ o[7] }} <br><br>
+
+    <!-- STATUS FLOW -->
+    <form method="post" action="{{ url_for('update_order_status') }}">
+        <input type="hidden" name="order_id" value="{{ o[0] }}">
+        
+
+
+        {% if o[7] == "Pending" %}
+        <button name="status" value="Available" class="btn confirm">🟢 Available</button>
+        {% elif o[7] == "Available" %}
+        <button name="status" value="Sent" class="btn confirm">✅ Sent</button>
+        {% endif %}
+
+        <button name="status" value="Not Available" class="btn reject">
+            ❌ Not Available
+        </button>
+    </form>
+
+    <!-- DELETE ORDER -->
+    <a href="{{ url_for('delete_order', order_id=o[0]) }}"
+       onclick="return confirm('Delete this order?')"
+       class="btn reject">
+        🗑 Delete
+    </a>
+</li>
+{% endfor %}
+</ul>
+</div>
+
+<p class="admin-note">⚠ Only admin can manage register numbers, donors & orders</p>
+
+</div>
+</div>
+</body>
+</html>

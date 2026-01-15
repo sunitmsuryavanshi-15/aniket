@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Donation System</title>
+
+    <!-- ✅ CSS CONNECT -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body class="bg">
+
+<!-- ===== TOP NAVBAR ===== -->
+<div class="navbar">
+    <div class="logo">🩸 Blood Donation System</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('login', next='donor') }}">Donor</a>
+        <a href="{{ url_for('login') }}">Admin Login</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+</div>
+
+<!-- ===== CENTER CARD ===== -->
+<div class="card-container">
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>Please choose an option</p>
+
+        <a href="{{ url_for('register') }}" class="card-btn">📝 Register</a>
+        <a href="{{ url_for('login', next='order') }}" class="card-btn">🩸 Order Blood</a>
+    </div>
+</div>
+
+</body>
+</html>

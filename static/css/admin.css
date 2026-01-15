@@ -1,0 +1,107 @@
+/* ========== ADMIN PAGE ========== */
+.admin-page {
+    min-height: 100vh;
+
+    /* 🔥 Gradient + Background Image */
+    background:
+        linear-gradient(
+            rgba(31, 28, 44, 0.75),
+            rgba(146, 141, 171, 0.75)
+        ),
+        url("/static/images/register.jpg");   /* 👈 image path */
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Overlay */
+.admin-overlay {
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* Container */
+.admin-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Title */
+.admin-title {
+    text-align: center;
+    color: white;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Flash message */
+.admin-msg {
+    text-align: center;
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+/* Card */
+.admin-card {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* Orders */
+.order-item {
+    margin-bottom: 15px;
+}
+
+.actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.confirm {
+    background: #2ecc71;
+    color: white;
+}
+
+.reject {
+    background: #e74c3c;
+    color: white;
+}
+
+.send {
+    background: #8e44ad;
+    color: white;
+}
+
+.green {
+    color: green;
+    font-weight: bold;
+}
+
+.red {
+    color: red;
+    font-weight: bold;
+}
+
+/* Note */
+.admin-note {
+    text-align: center;
+    color: white;
+    margin-top: 20px;
+    font-weight: bold;
+}

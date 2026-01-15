@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+
+<body class="register-page">
+
+<div class="overlay">
+    <div class="register-card">
+
+        <h2 class="title">📝 User Registration</h2>
+        <p class="sub">Create your account</p>
+
+        <form method="post">
+            <input type="text" name="username" placeholder="Create Username" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <a href="/login" class="link">Already registered? Login</a>
+
+    </div>
+</div>
+
+</body>
+</html>
